@@ -1,0 +1,16 @@
+#!/bin/bash
+#PBS -N fenicsx_single
+#PBS -q teachingq
+#PBS -l select=1:ncpus=1:mpiprocs=1:mem=4gb
+#PBS -l walltime=00:30:00
+#PBS -j oe
+#PBS -o single_benchmark.out
+
+cd "$PBS_O_WORKDIR"
+
+source ~/enter/etc/profile.d/conda.sh
+conda activate fenicsx010
+
+python -c "import dolfinx; print('dolfinx version:', dolfinx.__version__)"
+
+mpiexec -n 1 python Quasi_single_benchmark.py
